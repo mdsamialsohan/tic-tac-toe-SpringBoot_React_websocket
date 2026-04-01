@@ -18,7 +18,7 @@ public class TicTacToeApplication {
 			@Override
 			public void addCorsMappings(CorsRegistry registry) {
 				registry.addMapping("/**")
-						.allowedOriginPatterns("http://localhost:3000", "https://*.onrender.com")
+						.allowedOriginPatterns("http://localhost:3000", "https://tic-tac-toe-springboot-react-websocket-1.onrender.com")
 						.allowedMethods("*")
 						.allowedHeaders("*")
 						.allowCredentials(true);
