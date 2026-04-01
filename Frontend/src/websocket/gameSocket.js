@@ -1,12 +1,12 @@
 import SockJS from 'sockjs-client'
-import { over } from 'stompjs'
+import { Stomp } from 'stompjs/lib/stomp.js'
 
 let stompClient = null
 
 export const connectGameSocket = (gameId, onMessage, onOpen, onError) => {
     console.log("Opening Web Socket...")
     const socket = new SockJS(import.meta.env.VITE_WS_URL)
-    stompClient = over(socket)
+    stompClient = Stomp.over(socket)
 
     stompClient.connect({}, () => {
         console.log("Web Socket Connected")
