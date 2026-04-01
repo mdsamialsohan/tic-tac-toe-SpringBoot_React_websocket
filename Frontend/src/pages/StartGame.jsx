@@ -22,7 +22,7 @@ export default function StartGame() {
 
     return (
         <div className="flex justify-center">
-            <div className="glass p-8 w-full max-w-md space-y-6">
+            <div className="glass p-5 sm:p-8 w-full max-w-md space-y-5 sm:space-y-6">
                 <div className="flex items-center gap-3">
                     <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-black">
                         +

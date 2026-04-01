@@ -70,7 +70,7 @@ export default function PlayGame() {
     const isGameOver = game?.status === 'FINISHED' || game?.status === 'DRAW'
 
     return (
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-5">
             {/* Toast notification */}
             {toast && (
                 <div
@@ -108,13 +108,8 @@ export default function PlayGame() {
                 </div>
             )}
 
-            {/* Board — takes 2 columns */}
-            <div className="lg:col-span-2">
-                <GameBoard game={game} player={player} onPlay={handlePlay} />
-            </div>
-
-            {/* Side panel */}
-            <div className="flex flex-col gap-4">
+            {/* Side panel — appears above board on mobile, right column on desktop */}
+            <div className="flex flex-col gap-3 sm:gap-4 lg:order-last lg:col-span-1">
                 <GameStatus game={game} />
 
                 {/* Restart button — only shown when game is over */}
@@ -129,8 +124,8 @@ export default function PlayGame() {
                 )}
 
                 {/* Connection indicator */}
-                <div className="glass p-4 flex items-center gap-3">
-                    <span className={`w-2.5 h-2.5 rounded-full ${connected ? 'bg-green-400 pulse-dot' : 'bg-red-400'}`} />
+                <div className="glass p-3 sm:p-4 flex items-center gap-3">
+                    <span className={`w-2.5 h-2.5 rounded-full shrink-0 ${connected ? 'bg-green-400 pulse-dot' : 'bg-red-400'}`} />
                     <span className="text-sm text-slate-400">
                         WebSocket <span className={connected ? 'text-green-300' : 'text-red-300'}>{connected ? 'connected' : 'disconnected'}</span>
                     </span>
@@ -140,6 +135,11 @@ export default function PlayGame() {
                 <Link to="/" className="text-center text-sm text-slate-500 hover:text-slate-300 transition-colors py-2">
                     ← Back to Home
                 </Link>
+            </div>
+
+            {/* Board — takes 2 columns on desktop, full width on mobile */}
+            <div className="lg:col-span-2">
+                <GameBoard game={game} player={player} onPlay={handlePlay} />
             </div>
         </div>
     )

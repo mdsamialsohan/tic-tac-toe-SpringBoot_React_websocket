@@ -44,7 +44,7 @@ export default function JoinGame() {
             <div className="w-full max-w-md space-y-5">
 
                 {/* Join by ID */}
-                <div className="glass p-8 space-y-5">
+                <div className="glass p-5 sm:p-8 space-y-4 sm:space-y-5">
                     <div className="flex items-center gap-3">
                         <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-indigo-600 flex items-center justify-center text-white font-black text-sm">
                             #
@@ -75,7 +75,7 @@ export default function JoinGame() {
                 </div>
 
                 {/* Join random */}
-                <div className="glass p-8 space-y-5">
+                <div className="glass p-5 sm:p-8 space-y-4 sm:space-y-5">
                     <div className="flex items-center gap-3">
                         <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-pink-500 to-purple-600 flex items-center justify-center text-white font-black text-sm">
                             ?
