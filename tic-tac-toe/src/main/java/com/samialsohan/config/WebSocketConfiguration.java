@@ -12,7 +12,7 @@ public class WebSocketConfiguration implements WebSocketMessageBrokerConfigurer 
     @Override
     public void registerStompEndpoints(StompEndpointRegistry registry)
     {
-        registry.addEndpoint("/gameplay").setAllowedOriginPatterns("http://localhost:3000").withSockJS();
+        registry.addEndpoint("/gameplay").setAllowedOriginPatterns("http://localhost:3000", "https://*.onrender.com").withSockJS();
     }
     @Override
     public void configureMessageBroker(MessageBrokerRegistry registry)

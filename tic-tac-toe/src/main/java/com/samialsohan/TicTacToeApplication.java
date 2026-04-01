@@ -18,7 +18,7 @@ public class TicTacToeApplication {
 			@Override
 			public void addCorsMappings(CorsRegistry registry) {
 				registry.addMapping("/**")
-						.allowedOrigins("http://localhost:3000")
+						.allowedOriginPatterns("http://localhost:3000", "https://*.onrender.com")
 						.allowedMethods("*")
 						.allowedHeaders("*")
 						.allowCredentials(true);
